@@ -5,20 +5,20 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: stonking
 Components: main
-Date: Fri, 27 Nov 2026 07:44:39 +0000
+Date: Sat, 05 Dec 2026 04:57:55 +0000
 Label: apt-hub
 Origin: apt-hub
 Suite: stonking
-Valid-Until: Fri, 11 Dec 2026 07:44:39 +0000
+Valid-Until: Sat, 19 Dec 2026 04:57:55 +0000
 SHA256:
- dc2d3f19bab6fc2482675a78eee5fb8b946de77ba13cd20339e419948c4c3a08              575 main/binary-amd64/Packages
- da33f1f52af171b6321a6734bf233b1ca71d045372eb756b704bd926def4e228              394 main/binary-amd64/Packages.gz
- 0b32845a89ab21a621a208366b61255f5beac1be79075428bca35bb2627df714              575 main/binary-arm64/Packages
- 4c3130e1598bdaedb023760a5b1481a141537de4d78e2ac379db0921f42edba0              394 main/binary-arm64/Packages.gz
+ c6a023ee51a0a1c7914c78e9ec16b25d6917a9f51a58f74785e224da5977ae51              575 main/binary-amd64/Packages
+ a82eb860fc5d544544fc3915a97f1273c4d64e6b2cecf4952664778a0418b198              394 main/binary-amd64/Packages.gz
+ 6059e7f266060e539cade5cfa178595daf4f9d1079e5e6636c2b9836059a47ab              575 main/binary-arm64/Packages
+ a632c813eba85ade4fc3e4c46ad73378dcf8b9f12ddd1d500be117d8072bd055              394 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCawk05wAKCRAyLsbFU1aH
-23gMAQDF6iqQ9kqFEMuEWImo1kMlFAAT4ltPJ+5W6YWfCPL/pgD/YyBK6Qc3zD3j
-OWQaLyFfs+M/YzmDw0FattqjOyK4MAA=
-=aqp8
+iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCaxOZ0wAKCRAyLsbFU1aH
+2z8lAQCsvjHPgLvtFst4DRzVWkpkx8tKNuOVGKvDo+SsQwVBmQD+PBmpI/MvfJSd
+C4iCKnIbV414MFxYf1JcdPK7RlZZegY=
+=Lm7J
 -----END PGP SIGNATURE-----

@@ -5,11 +5,11 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: noble
 Components: main
-Date: Fri, 27 Nov 2026 07:44:36 +0000
+Date: Sat, 05 Dec 2026 04:57:52 +0000
 Label: apt-hub
 Origin: apt-hub
 Suite: noble
-Valid-Until: Fri, 11 Dec 2026 07:44:36 +0000
+Valid-Until: Sat, 19 Dec 2026 04:57:52 +0000
 SHA256:
  cd73027cf51ed597197d4545d2e8a2231c076e8a42102ae047bafc8e71ddbf64              652 main/binary-amd64/Packages
  792168b923563b82ea5686021290e8669c702cc8fece454a17539c5e6bedeb39              413 main/binary-amd64/Packages.gz
@@ -17,8 +17,8 @@ SHA256:
  548df5346a11bb4358c41b1785ee2a6dcef5e29f838caccd8df3e6aef873aa27              410 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCawk05AAKCRAyLsbFU1aH
-2xaqAQCctHz0hcKtVLVIz9Jv51Hokn6PzE1MP1kfLQCOHy55jQD9F5S5A4I1CpxX
-z7yxB2Bg1UV2kK95ncxKFZPiiqItfwM=
-=J3RG
+iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCaxOZ0AAKCRAyLsbFU1aH
+2y0tAQDWI1Rxpj52hnvwfPHs/FICQ0jNqa7z8QsGqOkT7gRw4gD+Jk+Fp5EDNdg7
+HKLIsEUVuOpH6hQpQzoYOOdNpfY99gE=
+=sg7H
 -----END PGP SIGNATURE-----
