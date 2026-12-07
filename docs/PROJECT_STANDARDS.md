@@ -4,9 +4,9 @@
 
 ## 1. 仓库位置
 
-- 必须将 `apt-hub` 放在与 `project_template_go` 等其他项目同级的目录，路径为 `/home/certa/workspace/apt-hub`。
-- 禁止另建位置存放本仓库。
-- 已有该路径的本地仓库时，必须直接复用，禁止重复克隆。
+- 将 `apt-hub` 放在与其他项目同级的工作目录中。
+- 禁止把本机绝对路径、主机名或个人账号写入仓库文档、模板或示例命令。
+- 已有本地仓库时，必须直接复用，禁止重复克隆。
 
 ## 2. 克隆方式
 
@@ -30,7 +30,7 @@
 ## 5. 自动升版逻辑
 
 - 自动升版由有推送权限的机器运行 `scripts/auto_check.sh` 调用 `git_tag.sh`，再由 `push: tags` 工作流发版。Actions 不再使用 `schedule`，也不在工作流里调用 `git_tag.sh`。
-- systemd 系统级与普通用户级（用户级注销后需 `loginctl enable-linger`）的安装、以及覆盖日志 `tmp/auto_check.last.log`，见 `docs/maintenance.md`。
+- 用 `scripts/install_auto_check.sh` 安装 systemd 系统级或普通用户级定时器（用户级注销后需 linger）；覆盖日志为 `tmp/auto_check.last.log`。详见 `docs/maintenance.md`。
 - 必须遵守“有实质变化才升、没变化不升”。禁止为了升而升。
 - 必要性由 `auto_check.sh` 判断：上游构包软件更新、外链 `.deb` 新版本、或签名超过续签阈值。官方 GitHub `.deb` 用 `scripts/add_package.sh` 接入。
 - 空 Release 必须只补包，禁止因此新打 tag 或盲目升版。

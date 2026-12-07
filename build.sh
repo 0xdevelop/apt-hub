@@ -82,7 +82,8 @@ if [[ "${mode}" == "test" ]]; then
     && bash tests/release_test.sh \
     && bash tests/go_deb_test.sh \
     && bash tests/auto_check_test.sh \
-    && bash tests/add_package_test.sh; then
+    && bash tests/add_package_test.sh \
+    && bash tests/install_auto_check_test.sh; then
     exit 0
   fi
   exit 1

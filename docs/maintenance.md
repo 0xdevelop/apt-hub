@@ -90,81 +90,43 @@ bash scripts/update_sources.sh --catalog config/packages.json --previous tmp/pre
 
 ## systemd 定时巡检
 
-在对 `origin` 有推送权限、且已配置 git 用户名和邮箱的 Linux 机器上启用。需要 systemd 240 及以上（Ubuntu 22.04、24.04 满足）。模板：
+在对 `origin` 有推送权限、且已配置 git 用户名和邮箱的 Linux 机器上启用。需要 systemd 240 及以上（Ubuntu 22.04、24.04 满足）。不要用 root 作为维护用户。
 
-- `templates/systemd/apt-hub-auto-check.service`：系统级。`sudo` 安装到 `/etc/systemd/system/`。`User=` / `Group=` 是仓库维护者，不是用 root 跑 `auto_check.sh`
-- `templates/systemd/apt-hub-auto-check.user.service`：普通用户级。安装时复制为 `~/.config/systemd/user/apt-hub-auto-check.service`（不要保留 `.user` 后缀，以便与 timer 的 `Unit=` 对齐）
-- `templates/systemd/apt-hub-auto-check.timer`：两套共用，安装后单元名都是 `apt-hub-auto-check.timer`
+在仓库根目录执行 `scripts/install_auto_check.sh`。脚本自动识别仓库路径和当前用户（经 `sudo` 调用时取 `SUDO_USER`），渲染 `templates/systemd/` 下已有模板并启用定时器：
 
-每次触发覆盖同一个文件 `tmp/auto_check.last.log`（`StandardOutput=truncate:`，`StandardError=inherit`），不向 journald 堆积历史。该文件在已忽略的 `tmp/` 下，不会让工作区变脏，也就不会被 `auto_check.sh` 拒绝。仓库跟踪 `tmp/.gitkeep`，保证克隆后日志目录已存在。默认每天北京时间 12:17 运行；无更新时 exit 0 且不打 tag。把下面的仓库路径换成实际位置。
-
-### 系统级（sudo 安装）
+- 用户级（默认）：写入 `${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/`，安装后尝试 `loginctl enable-linger`
+- 系统级（`--system`）：写入 `/etc/systemd/system/`，`User=` / `Group=` 是维护者，服务不以 root 跑 `auto_check.sh`
+- 单元名是 `apt-hub-auto-check.service` 与 `apt-hub-auto-check.timer`（用户级安装时会把 `apt-hub-auto-check.user.service` 复制为前者，以便与 timer 的 `Unit=` 对齐）
+- 每次触发覆盖同一个文件 `tmp/auto_check.last.log`（`StandardOutput=truncate:`，`StandardError=inherit`），不向 journald 堆积历史。该文件在已忽略的 `tmp/` 下，不会让工作区变脏
+- 默认每天北京时间 12:17 运行；无更新时 exit 0 且不打 tag
+- 重复安装会覆盖单元并重载。`--uninstall` 默认卸用户级，与 `--system` 组合卸系统级；卸载时不关闭 linger
 
 ```bash
-repo=/home/certa/workspace/apt-hub
-user="$(id -un)"
-sudo sed "s|@REPO@|${repo}|g; s|@USER@|${user}|g" \
-  "${repo}/templates/systemd/apt-hub-auto-check.service" \
-  | sudo tee /etc/systemd/system/apt-hub-auto-check.service >/dev/null
-sudo sed "s|@REPO@|${repo}|g" \
-  "${repo}/templates/systemd/apt-hub-auto-check.timer" \
-  | sudo tee /etc/systemd/system/apt-hub-auto-check.timer >/dev/null
-sudo systemctl daemon-reload
-sudo systemctl enable --now apt-hub-auto-check.timer
-sudo systemctl list-timers apt-hub-auto-check.timer
+bash scripts/install_auto_check.sh
+bash scripts/install_auto_check.sh --system
+bash scripts/install_auto_check.sh --uninstall
+bash scripts/install_auto_check.sh --system --uninstall
+bash scripts/install_auto_check.sh --dry-run
 ```
 
-手动触发、查看最近一次日志、停用并卸载：
+手动触发、查看最近一次日志和定时器：
 
 ```bash
-repo=/home/certa/workspace/apt-hub
-sudo systemctl start apt-hub-auto-check.service
-cat "${repo}/tmp/auto_check.last.log"
-sudo systemctl disable --now apt-hub-auto-check.timer
-sudo rm -f /etc/systemd/system/apt-hub-auto-check.service \
-  /etc/systemd/system/apt-hub-auto-check.timer
-sudo systemctl daemon-reload
-```
-
-### 普通用户级（systemd --user）
-
-单元装在用户目录，不必写入 `/etc`。若希望注销后定时器仍运行，需要对该用户开启 linger（若当前用户无权执行，再加 `sudo`）：
-
-```bash
-repo=/home/certa/workspace/apt-hub
-mkdir -p ~/.config/systemd/user
-sed "s|@REPO@|${repo}|g" \
-  "${repo}/templates/systemd/apt-hub-auto-check.user.service" \
-  > ~/.config/systemd/user/apt-hub-auto-check.service
-sed "s|@REPO@|${repo}|g" \
-  "${repo}/templates/systemd/apt-hub-auto-check.timer" \
-  > ~/.config/systemd/user/apt-hub-auto-check.timer
-systemctl --user daemon-reload
-systemctl --user enable --now apt-hub-auto-check.timer
-loginctl enable-linger "$(id -un)" || sudo loginctl enable-linger "$(id -un)"
-systemctl --user list-timers apt-hub-auto-check.timer
-```
-
-手动触发、查看最近一次日志、停用并卸载：
-
-```bash
-repo=/home/certa/workspace/apt-hub
 systemctl --user start apt-hub-auto-check.service
-cat "${repo}/tmp/auto_check.last.log"
-systemctl --user disable --now apt-hub-auto-check.timer
-rm -f ~/.config/systemd/user/apt-hub-auto-check.service \
-  ~/.config/systemd/user/apt-hub-auto-check.timer
-systemctl --user daemon-reload
-```
+cat tmp/auto_check.last.log
+systemctl --user list-timers apt-hub-auto-check.timer
 
-卸载用户级单元时不要顺手关闭 linger，除非确认本机没有其他用户服务依赖它。
+sudo systemctl start apt-hub-auto-check.service
+cat tmp/auto_check.last.log
+systemctl list-timers apt-hub-auto-check.timer
+```
 
 ## 本地验证
 
 依赖：Bash、curl、jq、GnuPG、dpkg、`apt-ftparchive`、`readelf`、`xxd`、PATH 中的 ShellCheck、Ubuntu 官方 archive keyring。Node.js 只用于测试夹具。项目不在本机自动安装依赖。测试在 `tmp/` 使用临时密钥和测试包，不安装测试包、不改系统软件源。访问 Ubuntu 官方源失败不算测试通过。
 
 ```bash
-bash tests/sync_test.sh && bash tests/render_test.sh && bash tests/workflow_test.sh && bash tests/git_tag_test.sh && bash tests/auto_update_test.sh && bash tests/auto_check_test.sh && bash tests/add_package_test.sh && bash tests/add_source_test.sh && bash tests/update_sources_test.sh && bash tests/go_deb_test.sh && bash tests/go_source_test.sh && bash tests/release_test.sh && bash tests/ubuntu_test.sh
+bash tests/sync_test.sh && bash tests/render_test.sh && bash tests/workflow_test.sh && bash tests/git_tag_test.sh && bash tests/auto_update_test.sh && bash tests/auto_check_test.sh && bash tests/add_package_test.sh && bash tests/add_source_test.sh && bash tests/update_sources_test.sh && bash tests/go_deb_test.sh && bash tests/go_source_test.sh && bash tests/release_test.sh && bash tests/ubuntu_test.sh && bash tests/install_auto_check_test.sh
 ```
 
 ## 发布数据与并发

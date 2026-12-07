@@ -53,12 +53,7 @@ bash scripts/auto_check.sh --dry-run
 bash git_tag.sh
 ```
 
-systemd 分两套，命令可直接复制，见[维护说明：systemd 定时巡检](docs/maintenance.md#systemd-定时巡检)：
-
-- 系统级：`templates/systemd/apt-hub-auto-check.service`（`sudo` 安装，服务仍以维护者账户运行）
-- 普通用户级：`templates/systemd/apt-hub-auto-check.user.service`（安装为 `~/.config/systemd/user/apt-hub-auto-check.service`；注销后仍要跑时执行 `loginctl enable-linger`）
-- 两套共用 `templates/systemd/apt-hub-auto-check.timer`（默认每天北京时间 12:17）
-- 每次运行覆盖同一文件 `tmp/auto_check.last.log`（`cat tmp/auto_check.last.log` 查看），不向 journald 堆积历史
+日常定时巡检用 `scripts/install_auto_check.sh` 一键安装（默认用户级，`--system` 装系统级，`--uninstall` 卸载），见[维护说明：systemd 定时巡检](docs/maintenance.md#systemd-定时巡检)。单元名是 `apt-hub-auto-check.service` 与 `apt-hub-auto-check.timer`，默认每天北京时间 12:17 运行，每次覆盖 `tmp/auto_check.last.log`。
 
 ### 脚本一览
 
@@ -66,6 +61,7 @@ systemd 分两套，命令可直接复制，见[维护说明：systemd 定时巡
 | --- | --- |
 | `scripts/add_source.sh` | 使用者加源，发布时原样放到 Pages |
 | `scripts/add_package.sh` | 按模板把官方 GitHub `.deb` 写入 `config/packages.json` |
+| `scripts/install_auto_check.sh` | 一键安装或卸载巡检定时器（默认用户级，`--system` 系统级，`--dry-run` 只打印） |
 | `scripts/auto_check.sh` | 巡检上游；`--dry-run` 只探测和预验；有更新则预验后调用 `git_tag.sh` |
 | `git_tag.sh` | 唯一升版、打 tag、推送入口 |
 | `build.sh` | 构包入口；`--arch` 只预验本机架构；`build.sh test` 跑全量测试 |
@@ -79,7 +75,7 @@ systemd 分两套，命令可直接复制，见[维护说明：systemd 定时巡
 
 ## 文档
 
-- [维护说明](docs/maintenance.md)：新增软件、巡检发版、systemd（系统级与普通用户级）和单日志。
+- [维护说明](docs/maintenance.md)：新增软件、巡检发版、systemd 一键安装和单日志。
 - [使用与部署](docs/nees_user_read.md)：加源、Pages、签名密钥与恢复。
 - [项目规范](docs/PROJECT_STANDARDS.md)：路径、SSH、版本号与发版授权。
 - [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md)：协作约束与脚本职责。

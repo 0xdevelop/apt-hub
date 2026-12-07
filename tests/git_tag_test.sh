@@ -7,7 +7,7 @@ passes=0
 
 fail() { printf 'FAIL %s evidence=%s\n' "$*" "$BASE" >&2; exit 1; }
 pass() { passes=$((passes + 1)); printf 'PASS %s\n' "$*"; }
-git_identity() { git -c user.name='0xYeah' -c user.email='wmyeah017@gmail.com' "$@"; }
+git_identity() { git -c user.name='fixture' -c user.email='fixture@invalid' "$@"; }
 new_repo() {
   local name="$1" version="$2"
   REPO="${BASE}/${name}"
@@ -25,7 +25,7 @@ new_repo() {
 }
 run_tag() {
   rc=0
-  (cd "$REPO" && GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=user.name GIT_CONFIG_VALUE_0='0xYeah' GIT_CONFIG_KEY_1=user.email GIT_CONFIG_VALUE_1='wmyeah017@gmail.com' bash "${ROOT}/git_tag.sh" "$@") >"${BASE}/run.log" 2>&1 || rc=$?
+  (cd "$REPO" && GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=user.name GIT_CONFIG_VALUE_0='fixture' GIT_CONFIG_KEY_1=user.email GIT_CONFIG_VALUE_1='fixture@invalid' bash "${ROOT}/git_tag.sh" "$@") >"${BASE}/run.log" 2>&1 || rc=$?
   cp "${BASE}/run.log" "${BASE}/$(basename "$REPO")-${passes}.log"
 }
 assert_release() {

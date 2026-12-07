@@ -5,7 +5,7 @@
 
 ## 2026-11-25 跨标签同输入 Go 资产原字节复用与只读基线核对
 
-- **运行环境与状态记录回退**：现场工作区位于 `spark-901f` (`/home/certa/workspace/apt-hub`)；本仓库未启用/未连接 `xjb` 项目、任务或局域网后端锁（未初始化或改动任何服务/密钥/认证），按既有 Markdown 状态回退约定将完整记录记于本文件及 `docs/maintenance.md`。本地仓库在提交前已快进合入 `origin/main` 回写提交 `55e73cb`。
+- **运行环境与状态记录回退**：现场工作区位于维护机上的本地 apt-hub 仓库；本仓库未启用/未连接 `xjb` 项目、任务或局域网后端锁（未初始化或改动任何服务/密钥/认证），按既有 Markdown 状态回退约定将完整记录记于本文件及 `docs/maintenance.md`。本地仓库在提交前已快进合入 `origin/main` 回写提交 `55e73cb`。
 - **工作流与非发版触发核查**：`.github/workflows/release.yml` 仅在 `push.tags: ['v*']`、`schedule`、`workflow_dispatch` 触发；普通推送至 `main` 分支不触发发版、构包、上传或 Pages 部署。`RemoveOldRelease` 保持三代 `by-hash` 保留窗口及仅检查当前 `Packages`/`Packages.gz` 引用的清理策略，未改动 `v0.0.10` 或生产 Release 资产。
 - **线上 `v0.0.13` 只读真实证据（严格区分于本地隔离夹具）**：
   - 线上 `v0.0.13` Release 具备完整 4 个资产（`golang_1.27.4-2_amd64.deb`、`golang_1.27.4-2_arm64.deb`、`golang.provenance.json`、`SHA256SUMS`）；`golang.provenance.json` SHA-256 为 `c7500fecb8aa47375615fefc5d6aa0c8f344bde33e03039d33c648e7020c111d`，`generated_at_utc=2026-11-02T20:36:20Z`，`upstream` 为 `go1.27.4`（`epoch=2`、`revision=2`）。
