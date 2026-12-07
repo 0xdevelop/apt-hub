@@ -5,20 +5,20 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: resolute
 Components: main
-Date: Sat, 05 Dec 2026 04:57:55 +0000
+Date: Mon, 07 Dec 2026 04:19:08 +0000
 Label: apt-hub
 Origin: apt-hub
 Suite: resolute
-Valid-Until: Sat, 19 Dec 2026 04:57:55 +0000
+Valid-Until: Mon, 21 Dec 2026 04:19:08 +0000
 SHA256:
- c6a023ee51a0a1c7914c78e9ec16b25d6917a9f51a58f74785e224da5977ae51              575 main/binary-amd64/Packages
- a82eb860fc5d544544fc3915a97f1273c4d64e6b2cecf4952664778a0418b198              394 main/binary-amd64/Packages.gz
- 6059e7f266060e539cade5cfa178595daf4f9d1079e5e6636c2b9836059a47ab              575 main/binary-arm64/Packages
- a632c813eba85ade4fc3e4c46ad73378dcf8b9f12ddd1d500be117d8072bd055              394 main/binary-arm64/Packages.gz
+ 12e81602edc0e129ab7cc7b5d2fbd84197a460af1bc9ad7ff478285745a32f60              575 main/binary-amd64/Packages
+ df12f7d330e3f3f2f3804bf6ac6884599241a76b49cfddc9828bf07d35f75d21              394 main/binary-amd64/Packages.gz
+ 87f628d4aec4654c682e7b409b9998e1fbd5aa7fad20c141651304cc11d94898              575 main/binary-arm64/Packages
+ 580087ad991913091bc23082281806b55469c4bb05edf857d18341214154886c              394 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCaxOZ0wAKCRAyLsbFU1aH
-22QNAP4jdTegr0TaRce3QCTYKi4YN1Jle846+PqDQDOnkk9b3QD9H5heaD9W2UYA
-VvoUQYmXubRmJPArWLqPpnogkZH/RwM=
-=Riwu
+iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCaxYzvAAKCRAyLsbFU1aH
+2280AP9ngmnLghql1D64TevQqfx37EZenpR4WcuMslLvfkwB5wD/Uu00QrxJi2fk
+YaJv39D7YOyf2pS69TFrmNLpiCeXLgE=
+=5q9l
 -----END PGP SIGNATURE-----
