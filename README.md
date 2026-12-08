@@ -53,7 +53,32 @@ bash scripts/auto_check.sh --dry-run
 bash git_tag.sh
 ```
 
-日常定时巡检用 `scripts/install_auto_check.sh` 一键安装（默认用户级，`--system` 装系统级，`--uninstall` 卸载），见[维护说明：systemd 定时巡检](docs/maintenance.md#systemd-定时巡检)。单元名是 `apt-hub-auto-check.service` 与 `apt-hub-auto-check.timer`，默认每天北京时间 12:17 运行，每次覆盖 `tmp/auto_check.last.log`。
+日常定时巡检用 `scripts/install_auto_check.sh` 一键安装（默认用户级，`--system` 装系统级，`--uninstall` 卸载）。它会装上 `apt-hub-auto-check.timer` 这个定时器，默认每天北京时间 12:17 拉起 `apt-hub-auto-check.service` 跑一次巡检，每次覆盖 `tmp/auto_check.last.log`。安装参数见[维护说明：systemd 定时巡检](docs/maintenance.md#systemd-定时巡检)。
+
+想知道定时器有没有在跑，先看当时装的是用户级还是系统级，再选对应的命令：
+
+- **用户级（默认）**：命令要带 `--user`。只装了用户级时，用 `sudo systemctl` 或不带 `--user` 的 `systemctl` 会查不到，这是正常的。
+- **系统级（`--system`）**：命令不带 `--user`，需要管理员权限时加 `sudo`。
+
+用户级：
+
+```bash
+systemctl --user list-timers apt-hub-auto-check.timer
+systemctl --user status apt-hub-auto-check.timer
+systemctl --user start apt-hub-auto-check.service   # 可选：立刻跑一次
+cat tmp/auto_check.last.log                         # 看最近一次日志，在仓库根目录执行
+```
+
+系统级：
+
+```bash
+systemctl list-timers apt-hub-auto-check.timer
+systemctl status apt-hub-auto-check.timer
+sudo systemctl start apt-hub-auto-check.service     # 可选：立刻跑一次
+cat tmp/auto_check.last.log                         # 看最近一次日志，在仓库根目录执行
+```
+
+`apt-hub-auto-check.service` 显示 `disabled` 是正常的：它不靠开机自启，只由定时器到点拉起。
 
 ### 脚本一览
 

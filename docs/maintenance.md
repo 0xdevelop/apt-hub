@@ -109,17 +109,27 @@ bash scripts/install_auto_check.sh --system --uninstall
 bash scripts/install_auto_check.sh --dry-run
 ```
 
-手动触发、查看最近一次日志和定时器：
+手动触发、查看最近一次日志和定时器。装的是用户级就用带 `--user` 的命令，装的是系统级就用不带 `--user` 的命令。只装了用户级时，用 `sudo systemctl` 或不带 `--user` 的 `systemctl` 会查不到，这是正常的。
+
+用户级：
 
 ```bash
+systemctl --user list-timers apt-hub-auto-check.timer
+systemctl --user status apt-hub-auto-check.timer
 systemctl --user start apt-hub-auto-check.service
 cat tmp/auto_check.last.log
-systemctl --user list-timers apt-hub-auto-check.timer
+```
 
+系统级：
+
+```bash
+systemctl list-timers apt-hub-auto-check.timer
+systemctl status apt-hub-auto-check.timer
 sudo systemctl start apt-hub-auto-check.service
 cat tmp/auto_check.last.log
-systemctl list-timers apt-hub-auto-check.timer
 ```
+
+`apt-hub-auto-check.service` 显示 `disabled` 是正常的：它不靠开机自启，只由定时器到点拉起。
 
 ## 本地验证
 
