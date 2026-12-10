@@ -5,20 +5,20 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: noble
 Components: main
-Date: Mon, 07 Dec 2026 04:19:07 +0000
+Date: Thu, 10 Dec 2026 04:39:28 +0000
 Label: apt-hub
 Origin: apt-hub
 Suite: noble
-Valid-Until: Mon, 21 Dec 2026 04:19:07 +0000
+Valid-Until: Thu, 24 Dec 2026 04:39:28 +0000
 SHA256:
- 12e81602edc0e129ab7cc7b5d2fbd84197a460af1bc9ad7ff478285745a32f60              575 main/binary-amd64/Packages
- df12f7d330e3f3f2f3804bf6ac6884599241a76b49cfddc9828bf07d35f75d21              394 main/binary-amd64/Packages.gz
- 87f628d4aec4654c682e7b409b9998e1fbd5aa7fad20c141651304cc11d94898              575 main/binary-arm64/Packages
- 580087ad991913091bc23082281806b55469c4bb05edf857d18341214154886c              394 main/binary-arm64/Packages.gz
+ 6f738fe36b7fa009a7658408f8883a9545a1491e25c5c2b3906e2ea13a647a35              575 main/binary-amd64/Packages
+ 6c3286c06999cedb352dda6dc55219adbcfa57911734c054ba1a1efefbbb148c              394 main/binary-amd64/Packages.gz
+ d3922228365e4891decb6fc909502a82a73796c4fd4a9b9c5d0d9ec802d9d3ce              575 main/binary-arm64/Packages
+ d5a03767e13e0153cf3fb7fbe82e0a2f530ce87a999d3aa822901a8514dc0c29              394 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCaxYzvAAKCRAyLsbFU1aH
-24DyAP40mRligDBMCwygcLQ5ZDiuukjLuGIiHZVPcEsfD0kVFAEA+tk9RJ3cPDTX
-zI8588v7LLtYq83olmHA9FbCFC9aAQc=
-=5f4A
+iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCaxotAAAKCRAyLsbFU1aH
+2xSpAP9MfyoC7lHIN7IkcKCsiMeQDJbChmivb0INHe7vshF8pwD+IHnm8jXRavG4
+dFnm6Lab8++ZIDi1DoPMPlvawciVrgY=
+=IOLV
 -----END PGP SIGNATURE-----

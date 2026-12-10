@@ -1,6 +1,6 @@
 Package: rustdesk
 Architecture: amd64
-Version: 1.5.4
+Version: 1.5.5
 Priority: optional
 Section: net
 Maintainer: rustdesk <info@rustdesk.com>
@@ -8,9 +8,9 @@ Depends: libgtk-3-0t64 | libgtk-3-0, libxcb-randr0, libxdo3 | libxdo4, libxfixes
 Recommends: libayatana-appindicator3-1, libdrm2 (>= 2.4.101), libegl1, libgles2
 Conflicts: rustdesk-unattended-wayland
 Replaces: rustdesk-unattended-wayland
-Filename: rustdesk/rustdesk/releases/download/1.5.4/rustdesk-1.5.4-x86_64.deb
-Size: 25693692
-SHA256: a211bbc1bc90c613fc337d3d93030f0e922a37bb6c53126f3a36a3c678f0a696
+Filename: rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.deb
+Size: 25697372
+SHA256: 351ad84e10042e061170287ef5332c9fd8d2c8a41596441ea1fefbc452f4f26f
 Homepage: https://rustdesk.com
 Description: A remote control software.
 
