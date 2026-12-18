@@ -8,13 +8,13 @@
       "package_repository": "0xdevelop/apt-hub",
       "description": "Go 官方 Linux 归档构建的工具链",
       "version": "2:1.27.5-2",
-      "release_url": "https://github.com/0xdevelop/apt-hub/releases/tag/v0.0.19",
+      "release_url": "https://github.com/0xdevelop/apt-hub/releases/tag/v0.0.20",
       "source_url": "https://go.dev",
       "license": "BSD-3-Clause",
       "updated_at": "2026-12-10T04:39:25Z",
       "apt_source_uri": "mirror+https://apt-hub.m-b-crazy.com/repos/golang/mirror.list",
       "source_type": "go_official_archive",
-      "release_tag": "v0.0.19",
+      "release_tag": "v0.0.20",
       "upstream": {
         "version": "go1.27.5",
         "version_debian": "1.27.5",
@@ -35,10 +35,10 @@
         {
           "package": "golang",
           "architecture": "amd64",
-          "filename": "0xdevelop/apt-hub/releases/download/v0.0.19/golang_1.27.5-2_amd64.deb",
+          "filename": "0xdevelop/apt-hub/releases/download/v0.0.20/golang_1.27.5-2_amd64.deb",
           "sha256": "ab4cfe50d49411335b882f9ce5cf2a265337ad90a40b28ba2d6ae1af849789dd",
           "size": "70035696",
-          "url": "https://github.com/0xdevelop/apt-hub/releases/download/v0.0.19/golang_1.27.5-2_amd64.deb",
+          "url": "https://github.com/0xdevelop/apt-hub/releases/download/v0.0.20/golang_1.27.5-2_amd64.deb",
           "upstream": {
             "url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
             "sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
@@ -48,10 +48,10 @@
         {
           "package": "golang",
           "architecture": "arm64",
-          "filename": "0xdevelop/apt-hub/releases/download/v0.0.19/golang_1.27.5-2_arm64.deb",
+          "filename": "0xdevelop/apt-hub/releases/download/v0.0.20/golang_1.27.5-2_arm64.deb",
           "sha256": "8d0c465fa5a77ad8ba8bda1027d31520ca20ac20c6d734679c61218337c3b0bf",
           "size": "66421758",
-          "url": "https://github.com/0xdevelop/apt-hub/releases/download/v0.0.19/golang_1.27.5-2_arm64.deb",
+          "url": "https://github.com/0xdevelop/apt-hub/releases/download/v0.0.20/golang_1.27.5-2_arm64.deb",
           "upstream": {
             "url": "https://go.dev/dl/go1.27.5.linux-arm64.tar.gz",
             "sha256": "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb",
