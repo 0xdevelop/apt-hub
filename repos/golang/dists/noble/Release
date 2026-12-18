@@ -2,13 +2,13 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: noble
 Components: main
-Date: Thu, 10 Dec 2026 04:39:28 +0000
+Date: Fri, 18 Dec 2026 04:19:02 +0000
 Label: apt-hub
 Origin: apt-hub
 Suite: noble
-Valid-Until: Thu, 24 Dec 2026 04:39:28 +0000
+Valid-Until: Fri, 01 Jan 2027 04:19:02 +0000
 SHA256:
- 6f738fe36b7fa009a7658408f8883a9545a1491e25c5c2b3906e2ea13a647a35              575 main/binary-amd64/Packages
- 6c3286c06999cedb352dda6dc55219adbcfa57911734c054ba1a1efefbbb148c              394 main/binary-amd64/Packages.gz
- d3922228365e4891decb6fc909502a82a73796c4fd4a9b9c5d0d9ec802d9d3ce              575 main/binary-arm64/Packages
- d5a03767e13e0153cf3fb7fbe82e0a2f530ce87a999d3aa822901a8514dc0c29              394 main/binary-arm64/Packages.gz
+ 9cce1bcb25adde786a175f54d697e6dac8f37256a6fb34250967237d214ce84b              575 main/binary-amd64/Packages
+ 4f49d7f6544869ad65d7a829bfd01c86705573465509dd6348a0b09bce03a3d5              394 main/binary-amd64/Packages.gz
+ 677e1b34790d07a97829d335bcce54ce657685d8f3adcc719c8b34f79ddd0e90              575 main/binary-arm64/Packages
+ 4e6f3909159688a7abc53d18c2bc03f803bad4ef6e0a54d544d12a9637cc3da6              393 main/binary-arm64/Packages.gz

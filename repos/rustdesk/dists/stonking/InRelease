@@ -5,11 +5,11 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: stonking
 Components: main
-Date: Thu, 10 Dec 2026 04:39:26 +0000
+Date: Fri, 18 Dec 2026 04:18:59 +0000
 Label: apt-hub
 Origin: apt-hub
 Suite: stonking
-Valid-Until: Thu, 24 Dec 2026 04:39:26 +0000
+Valid-Until: Fri, 01 Jan 2027 04:18:59 +0000
 SHA256:
  3632260871ef3b020a500cd1aa6ad20cd4c667710f8461ef795d42f296e7821f              770 main/binary-amd64/Packages
  92534cb88c51e6aa12a48c5282768ffd4105074824efc27219dd87952b1671f8              465 main/binary-amd64/Packages.gz
@@ -17,8 +17,8 @@ SHA256:
  f2dcb8ad569598c8524852c122bc431e6e6c0637dd91bef76318abd734e69e4e              463 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCaxos/gAKCRAyLsbFU1aH
-2303AP9zILNIqv31vX8FNjHCOpn0/tT43kUaVaQLbFiPrh8uTAD9HQRXMDmCx2qy
-5QvseTdX4zYtqfiRRlMeipB5UsXB2gA=
-=BJeV
+iHUEARYKAB0WIQRbXv4gXjqovXW/tXIyLsbFU1aH2wUCayS0MwAKCRAyLsbFU1aH
+26//AP4zC1ENdTe2H4kYg1pGG7oReud0wzH8YwhZ1A4xOZUsAQD+OBk//3uFKVbV
+/6mfxIYSmIejiPEcfBQHW4k6/UwSGA8=
+=KBC2
 -----END PGP SIGNATURE-----
