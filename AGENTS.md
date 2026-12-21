@@ -20,7 +20,7 @@
 
 ## 发布链路
 
-日常更新由 `scripts/auto_check.sh`（或手动 `bash git_tag.sh`）打出 `v*` tag。Actions `Release_Build` 仅在 `push: tags` 走 `Release` → `Build`（`george012/upload_github_release_assets_action@latest` 上传 `./build/upload_tmp_dir/*`）→ `PublishPages` → `RemoveOldRelease`。`workflow_dispatch` 只用于换钥等手动重索引（`rotate_from`），不在 Actions 里调用 `git_tag.sh`，也不在 `main` 引用上上传资产。
+日常更新由 `scripts/auto_check.sh`（或手动 `bash git_tag.sh`）打出 `v*` tag。Actions `Release_Build` 仅在 `push: tags` 走 `Release` → `Build`（`0xdevelop/actions_upload_file_to_release_assets@latest` 上传 `./build/upload_tmp_dir/*`）→ `PublishPages` → `RemoveOldRelease`。`workflow_dispatch` 只用于换钥等手动重索引（`rotate_from`），不在 Actions 里调用 `git_tag.sh`，也不在 `main` 引用上上传资产。
 
 ## systemd
 

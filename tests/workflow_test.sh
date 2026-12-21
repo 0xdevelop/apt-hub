@@ -427,7 +427,7 @@ if grep -Fq '          EVENT_NAME: push' "${WF}" \
 else
   fail '清理标签或来源核验接线缺失'
 fi
-if grep -Fq 'uses: george012/upload_github_release_assets_action@latest' "${WF}" \
+if grep -Fq 'uses: 0xdevelop/actions_upload_file_to_release_assets@latest' "${WF}" \
   && grep -Fq 'id: upload_file_to_release' "${WF}" \
   && grep -Fq 'path: ./build/upload_tmp_dir/*' "${WF}" \
   && ! grep -Fq 'tmp/release-assets' "${WF}" \

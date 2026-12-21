@@ -174,7 +174,7 @@ jobs:
       - name: Upload binaries
         id: upload_file_to_release
         if: steps.assets.outputs.upload == '1' || steps.reuse.outputs.upload == '1'
-        uses: george012/upload_github_release_assets_action@latest
+        uses: 0xdevelop/actions_upload_file_to_release_assets@latest
         with:
           path: ./build/upload_tmp_dir/*
 

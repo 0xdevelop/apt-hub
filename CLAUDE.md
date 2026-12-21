@@ -22,6 +22,6 @@
 
 ## 工作流
 
-不要依赖已删除的 Actions `schedule`。在有推送权限的机器上用 systemd 跑 `scripts/auto_check.sh`，由它调用 `git_tag.sh`，再触发 `push: tags` 母版链路：`Release` → `Build` → `PublishPages` → `RemoveOldRelease`。上传必须使用 `george012/upload_github_release_assets_action@latest` 与 `./build/upload_tmp_dir/*`。`workflow_dispatch` 只用于换钥等手动重签。
+不要依赖已删除的 Actions `schedule`。在有推送权限的机器上用 systemd 跑 `scripts/auto_check.sh`，由它调用 `git_tag.sh`，再触发 `push: tags` 母版链路：`Release` → `Build` → `PublishPages` → `RemoveOldRelease`。上传必须使用 `0xdevelop/actions_upload_file_to_release_assets@latest` 与 `./build/upload_tmp_dir/*`。`workflow_dispatch` 只用于换钥等手动重签。
 
 用 `scripts/install_auto_check.sh` 安装或卸载巡检定时器，模板在 `templates/systemd/`。每次运行覆盖 `tmp/auto_check.last.log`。详见 `docs/maintenance.md`。

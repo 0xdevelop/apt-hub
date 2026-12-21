@@ -570,7 +570,7 @@ if grep -Eq '^  release:' "${WF_REL}" \
   && grep -Eq '^  PublishPages:' "${WF_REL}" \
   && grep -Eq '^  RemoveOldRelease:' "${WF_REL}" \
   && grep -Fq 'ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd' "${WF_REL}" \
-  && grep -Fq 'george012/upload_github_release_assets_action@latest' "${WF_REL}" \
+  && grep -Fq '0xdevelop/actions_upload_file_to_release_assets@latest' "${WF_REL}" \
   && grep -Fq 'path: ./build/upload_tmp_dir/*' "${WF_REL}" \
   && ! grep -Fq 'tmp/release-assets' "${WF_REL}" \
   && ! grep -Fq 'stage-upload' "${WF_REL}" \
