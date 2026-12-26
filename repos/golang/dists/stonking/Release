@@ -2,13 +2,13 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: stonking
 Components: main
-Date: Fri, 18 Dec 2026 04:19:02 +0000
+Date: Sat, 26 Dec 2026 04:19:51 +0000
 Label: apt-hub
 Origin: apt-hub
 Suite: stonking
-Valid-Until: Fri, 01 Jan 2027 04:19:02 +0000
+Valid-Until: Sat, 09 Jan 2027 04:19:51 +0000
 SHA256:
- 9cce1bcb25adde786a175f54d697e6dac8f37256a6fb34250967237d214ce84b              575 main/binary-amd64/Packages
- 4f49d7f6544869ad65d7a829bfd01c86705573465509dd6348a0b09bce03a3d5              394 main/binary-amd64/Packages.gz
- 677e1b34790d07a97829d335bcce54ce657685d8f3adcc719c8b34f79ddd0e90              575 main/binary-arm64/Packages
- 4e6f3909159688a7abc53d18c2bc03f803bad4ef6e0a54d544d12a9637cc3da6              393 main/binary-arm64/Packages.gz
+ 7676386e241f20d8dc3739c4156bdea03a95c5c0d7aff8d697bebd72ce94d8cd              575 main/binary-amd64/Packages
+ b6eaff934904c87063f4c1d67249aa3c8e9334d7ba8e2f40c91db53c8a1663ec              394 main/binary-amd64/Packages.gz
+ c99f93a48297edea6d27a8387b8cb52dc87b7d96a15c039115ae79cfbdf840b5              575 main/binary-arm64/Packages
+ 84d314f765dce40c5b2aa25170b4b09b1db0a36aafcaf124ef21fb36876fa6e8              393 main/binary-arm64/Packages.gz
